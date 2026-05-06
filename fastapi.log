@@ -1,0 +1,14 @@
+INFO:     Started server process [23322]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59842 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59844 - "POST /api/v1/tasks/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59849 - "GET /api/v1/tasks/08906a29-7f89-483a-a6b9-49afe3602979 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59852 - "GET /api/v1/tasks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59916 - "GET /api/v1/tasks/08906a29-7f89-483a-a6b9-49afe3602979 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60284 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60289 - "POST /api/v1/tasks/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60293 - "GET /api/v1/tasks/7ecbc64f-5166-423e-9aa7-718370323b68 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60307 - "GET /api/v1/tasks/7ecbc64f-5166-423e-9aa7-718370323b68 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60321 - "GET /api/v1/tasks/7ecbc64f-5166-423e-9aa7-718370323b68 HTTP/1.1" 200 OK

@@ -1,0 +1,59 @@
+version: "3.8"
+
+services:
+  valkey:
+    image: valkey/valkey:9.0.3-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - valkey_data:/data
+    restart: always
+    command: valkey-server --appendonly yes
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+      - REDIS_URL=redis://valkey:6379/0
+      - CELERY_BROKER_URL=redis://valkey:6379/0
+      - CELERY_RESULT_BACKEND=redis://valkey:6379/0
+      - LLM_SERVER_URL=http://llm-server-mock:8001/process
+    depends_on:
+      - valkey
+      - llm-server-mock
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  worker:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+      - REDIS_URL=redis://valkey:6379/0
+      - CELERY_BROKER_URL=redis://valkey:6379/0
+      - CELERY_RESULT_BACKEND=redis://valkey:6379/0
+      - LLM_SERVER_URL=http://llm-server-mock:8001/process
+    depends_on:
+      - valkey
+      - llm-server-mock
+    command: celery -A worker.celery_app worker --loglevel=info
+
+  # Optional: LLM server mock for testing
+  llm-server-mock:
+    build: .
+    ports:
+      - "8001:8001"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python llm_mock_server.py
+    depends_on:
+      - valkey
+
+volumes:
+  valkey_data:

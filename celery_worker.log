@@ -1,0 +1,261 @@
+ 
+ -------------- celery@ISB-Alvin.local v5.6.3 (recovery)
+--- ***** ----- 
+-- ******* ---- macOS-26.4.1-arm64-arm-64bit-Mach-O 2026-05-06 09:20:46
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         ocr_concurrent:0x1069e0c20
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/0
+- *** --- * --- .> concurrency: 10 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . worker.tasks.process_ocr_task
+
+[2026-05-06 09:20:47,010: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-05-06 09:20:47,014: INFO/MainProcess] mingle: searching for neighbors
+[2026-05-06 09:20:48,021: INFO/MainProcess] mingle: all alone
+[2026-05-06 09:20:48,032: INFO/MainProcess] celery@ISB-Alvin.local ready.
+[2026-05-06 09:20:55,399: INFO/MainProcess] Task worker.tasks.process_ocr_task[07abf546-9df7-4333-aca5-db7cf82296dc] received
+[2026-05-06 09:20:58,448: INFO/ForkPoolWorker-8] HTTP Request: POST http://localhost:8001/process "HTTP/1.1 200 OK"
+[2026-05-06 09:20:58,451: INFO/ForkPoolWorker-8] Task worker.tasks.process_ocr_task[07abf546-9df7-4333-aca5-db7cf82296dc] succeeded in 3.051541166998504s: {'status': 'success', 'task_id': 'e16edb00-7cd3-4d57-a90c-9914eb40d815', 'user_id': 'demo-user-123', 'filename': 'test.txt', 'ocr_result': {'status': 'success', 'task_id': 'e16edb00-7cd3-4d57-a90c-9914eb40d815', 'user_id': 'demo-user-123', 'filename': 'test.txt', 'processing_time_seconds': 3, 'ocr_result': {'text': 'OCR processed content of test.txt
+This is a mock OCR result.
+The file was processed successfully by the LLM server.
+Processing time: 3s', 'confidence': 0.88, 'fields': {...}}}}
+[2026-05-06 09:22:57,560: INFO/MainProcess] Task worker.tasks.process_ocr_task[08906a29-7f89-483a-a6b9-49afe3602979] received
+[2026-05-06 09:23:00,573: INFO/ForkPoolWorker-8] HTTP Request: POST http://localhost:8001/process "HTTP/1.1 200 OK"
+[2026-05-06 09:23:00,575: INFO/ForkPoolWorker-8] Task worker.tasks.process_ocr_task[08906a29-7f89-483a-a6b9-49afe3602979] succeeded in 3.013760290996288s: {'status': 'success', 'task_id': '58c783a5-ffd0-44a8-95b6-3618dcfe5f78', 'user_id': 'demo-user-123', 'filename': 'test.txt', 'ocr_result': {'status': 'success', 'task_id': '58c783a5-ffd0-44a8-95b6-3618dcfe5f78', 'user_id': 'demo-user-123', 'filename': 'test.txt', 'processing_time_seconds': 3, 'ocr_result': {'text': 'OCR processed content of test.txt
+This is a mock OCR result.
+The file was processed successfully by the LLM server.
+Processing time: 3s', 'confidence': 0.88, 'fields': {...}}}}
+[2026-05-06 09:24:43,284: INFO/MainProcess] Task worker.tasks.process_ocr_task[7ecbc64f-5166-423e-9aa7-718370323b68] received
+[2026-05-06 09:24:47,296: INFO/ForkPoolWorker-8] HTTP Request: POST http://localhost:8001/process "HTTP/1.1 200 OK"
+[2026-05-06 09:24:47,298: INFO/ForkPoolWorker-8] Task worker.tasks.process_ocr_task[7ecbc64f-5166-423e-9aa7-718370323b68] succeeded in 4.01325899999938s: {'status': 'success', 'task_id': '76811c29-7e0b-4449-aa1b-277e48438c97', 'user_id': 'demo-user-123', 'filename': 'README.md', 'ocr_result': {'status': 'success', 'task_id': '76811c29-7e0b-4449-aa1b-277e48438c97', 'user_id': 'demo-user-123', 'filename': 'README.md', 'processing_time_seconds': 4, 'ocr_result': {'text': 'OCR processed content of readme.md
+This is a mock OCR result.
+The file was processed successfully by the LLM server.
+Processing time: 4s', 'confidence': 0.88, 'fields': {...}}}}
+[2026-05-06 09:52:37,322: WARNING/MainProcess] consumer: Connection to broker lost. Trying to re-establish the connection...
+Traceback (most recent call last):
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/celery/worker/consumer/consumer.py", line 346, in start
+    blueprint.start(self)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/celery/bootsteps.py", line 116, in start
+    step.start(parent)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/celery/worker/consumer/consumer.py", line 788, in start
+    c.loop(*c.loop_args())
+    ~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/celery/worker/loops.py", line 97, in asynloop
+    next(loop)
+    ~~~~^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/kombu/asynchronous/hub.py", line 377, in create_loop
+    cb(*cbargs)
+    ~~^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/kombu/transport/redis.py", line 1394, in on_readable
+    self.cycle.on_readable(fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/kombu/transport/redis.py", line 579, in on_readable
+    chan.handlers[type]()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/kombu/transport/redis.py", line 931, in _receive
+    ret.append(self._receive_one(c))
+               ~~~~~~~~~~~~~~~~~^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/kombu/transport/redis.py", line 941, in _receive_one
+    response = c.parse_response()
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/client.py", line 1161, in parse_response
+    response = self._execute(conn, try_read)
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/client.py", line 1114, in _execute
+    response = conn.retry.call_with_retry(
+        lambda: command(*args, **kwargs),
+        failure_callback,
+        with_failure_count=True,
+    )
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/retry.py", line 132, in call_with_retry
+    raise error
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/client.py", line 1115, in <lambda>
+    lambda: command(*args, **kwargs),
+            ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/client.py", line 1159, in try_read
+    return conn.read_response(disconnect_on_error=False, push_request=True)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/connection.py", line 1342, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/resp2.py", line 25, in _read_response
+    raw = self._buffer.readline()
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/socket.py", line 115, in readline
+    self._read_from_socket()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/socket.py", line 68, in _read_from_socket
+    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)
+redis.exceptions.ConnectionError: Connection closed by server.
+[2026-05-06 09:52:37,336: WARNING/MainProcess] /Users/alvinf/miniconda3/lib/python3.13/site-packages/celery/worker/consumer/consumer.py:397: CPendingDeprecationWarning: 
+In Celery 5.1 we introduced an optional breaking change which
+on connection loss cancels all currently executed tasks with late acknowledgement enabled.
+These tasks cannot be acknowledged as the connection is gone, and the tasks are automatically redelivered
+back to the queue. You can enable this behavior using the worker_cancel_long_running_tasks_on_connection_loss
+setting. In Celery 5.1 it is set to False by default. The setting will be set to True by default in Celery 6.0.
+
+  warnings.warn(CANCEL_TASKS_BY_DEFAULT, CPendingDeprecationWarning)
+
+[2026-05-06 09:52:37,346: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-05-06 09:52:37,351: INFO/MainProcess] mingle: searching for neighbors
+[2026-05-06 09:52:38,358: INFO/MainProcess] mingle: all alone
+[2026-05-06 10:02:52,710: INFO/MainProcess] sync with celery@83ca0d3aed87
+[2026-05-06 10:02:53,730: WARNING/MainProcess] Substantial drift from celery@83ca0d3aed87 may mean clocks are out of sync.  Current drift is 25200 seconds.  [orig: 2026-05-06 10:02:53.730390 recv: 2026-05-06 03:02:53.727667]
+[2026-05-06 10:10:37,876: INFO/MainProcess] Task worker.tasks.process_ocr_task[30073694-56fa-4a9b-badc-c2dbc6a08233] received
+[2026-05-06 10:10:40,903: INFO/ForkPoolWorker-8] HTTP Request: POST http://localhost:8001/process "HTTP/1.1 200 OK"
+[2026-05-06 10:10:40,909: INFO/ForkPoolWorker-8] Task worker.tasks.process_ocr_task[30073694-56fa-4a9b-badc-c2dbc6a08233] succeeded in 3.0318108329956885s: {'status': 'success', 'task_id': 'cdaf6725-a7ec-42aa-8025-9e86bbdf1ace', 'user_id': 'demo-user-123', 'filename': 'Screenshot 2026-05-04 at 2.20.47 PM.png', 'ocr_result': {'status': 'success', 'task_id': 'cdaf6725-a7ec-42aa-8025-9e86bbdf1ace', 'user_id': 'demo-user-123', 'filename': 'Screenshot 2026-05-04 at 2.20.47 PM.png', 'processing_time_seconds': 3, 'ocr_result': {'text': 'OCR processed content of screenshot 2026-05-04 at 2.20.47 pm.png
+This is a mock OCR result.
+The file was processed successfully by the LLM server.
+Processing time: 3s', 'confidence': 0.88, 'fields': {...}}}}
+[2026-05-06 10:19:34,596: INFO/MainProcess] sync with celery@83ca0d3aed87
+[2026-05-06 10:20:16,201: INFO/MainProcess] Task worker.tasks.process_ocr_task[9a45b04b-3117-4474-9a5d-6a441b325fb1] received
+[2026-05-06 10:20:19,223: INFO/ForkPoolWorker-8] HTTP Request: POST http://localhost:8001/process "HTTP/1.1 200 OK"
+[2026-05-06 10:20:19,226: INFO/ForkPoolWorker-8] Task worker.tasks.process_ocr_task[9a45b04b-3117-4474-9a5d-6a441b325fb1] succeeded in 3.023706082996796s: {'status': 'success', 'task_id': '6c8eeef3-38d9-4de8-99f9-3fbe8d429cd0', 'user_id': 'demo-user-123', 'filename': 'README.md', 'ocr_result': {'status': 'success', 'task_id': '6c8eeef3-38d9-4de8-99f9-3fbe8d429cd0', 'user_id': 'demo-user-123', 'filename': 'README.md', 'processing_time_seconds': 3, 'ocr_result': {'text': 'OCR processed content of readme.md
+This is a mock OCR result.
+The file was processed successfully by the LLM server.
+Processing time: 3s', 'confidence': 0.88, 'fields': {...}}}}
+[2026-05-06 10:58:26,524: INFO/MainProcess] sync with celery@83ca0d3aed87
+[2026-05-06 11:00:28,289: WARNING/MainProcess] consumer: Connection to broker lost. Trying to re-establish the connection...
+Traceback (most recent call last):
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/client.py", line 1115, in <lambda>
+    lambda: command(*args, **kwargs),
+            ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/client.py", line 1159, in try_read
+    return conn.read_response(disconnect_on_error=False, push_request=True)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/connection.py", line 1342, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/resp2.py", line 25, in _read_response
+    raw = self._buffer.readline()
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/socket.py", line 115, in readline
+    self._read_from_socket()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/socket.py", line 68, in _read_from_socket
+    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)
+redis.exceptions.ConnectionError: Connection closed by server.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/connection.py", line 1342, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/resp2.py", line 25, in _read_response
+    raw = self._buffer.readline()
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/socket.py", line 115, in readline
+    self._read_from_socket()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/_parsers/socket.py", line 65, in _read_from_socket
+    data = sock.recv(socket_read_size)
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/celery/worker/consumer/consumer.py", line 346, in start
+    blueprint.start(self)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/celery/bootsteps.py", line 116, in start
+    step.start(parent)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/celery/worker/consumer/consumer.py", line 788, in start
+    c.loop(*c.loop_args())
+    ~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/celery/worker/loops.py", line 97, in asynloop
+    next(loop)
+    ~~~~^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/kombu/asynchronous/hub.py", line 377, in create_loop
+    cb(*cbargs)
+    ~~^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/kombu/transport/redis.py", line 1394, in on_readable
+    self.cycle.on_readable(fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/kombu/transport/redis.py", line 579, in on_readable
+    chan.handlers[type]()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/kombu/transport/redis.py", line 931, in _receive
+    ret.append(self._receive_one(c))
+               ~~~~~~~~~~~~~~~~~^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/kombu/transport/redis.py", line 941, in _receive_one
+    response = c.parse_response()
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/client.py", line 1161, in parse_response
+    response = self._execute(conn, try_read)
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/client.py", line 1114, in _execute
+    response = conn.retry.call_with_retry(
+        lambda: command(*args, **kwargs),
+        failure_callback,
+        with_failure_count=True,
+    )
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/retry.py", line 127, in call_with_retry
+    fail(error, failures)
+    ~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/client.py", line 1111, in failure_callback
+    self._reconnect(conn, error, failure_count, start_time, command_name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/client.py", line 1085, in _reconnect
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/connection.py", line 976, in connect
+    self.retry.call_with_retry(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda: self.connect_check_health(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        lambda error: self.disconnect(error),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/retry.py", line 132, in call_with_retry
+    raise error
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/retry.py", line 120, in call_with_retry
+    return do()
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/connection.py", line 977, in <lambda>
+    lambda: self.connect_check_health(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        check_health=True, retry_socket_connect=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/connection.py", line 1031, in connect_check_health
+    self.on_connect_check_health(check_health=check_health)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/connection.py", line 1156, in on_connect_check_health
+    self.read_response()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/alvinf/miniconda3/lib/python3.13/site-packages/redis/connection.py", line 1350, in read_response
+    raise ConnectionError(f"Error while reading from {host_error} : {e.args}")
+redis.exceptions.ConnectionError: Error while reading from localhost:6379 : (54, 'Connection reset by peer')
+[2026-05-06 11:00:28,294: WARNING/MainProcess] /Users/alvinf/miniconda3/lib/python3.13/site-packages/celery/worker/consumer/consumer.py:397: CPendingDeprecationWarning: 
+In Celery 5.1 we introduced an optional breaking change which
+on connection loss cancels all currently executed tasks with late acknowledgement enabled.
+These tasks cannot be acknowledged as the connection is gone, and the tasks are automatically redelivered
+back to the queue. You can enable this behavior using the worker_cancel_long_running_tasks_on_connection_loss
+setting. In Celery 5.1 it is set to False by default. The setting will be set to True by default in Celery 6.0.
+
+  warnings.warn(CANCEL_TASKS_BY_DEFAULT, CPendingDeprecationWarning)
+
+[2026-05-06 11:00:28,298: ERROR/MainProcess] consumer: Cannot connect to redis://localhost:6379/0: Error while reading from localhost:6379 : (54, 'Connection reset by peer').
+Trying again in 2.00 seconds... (1/100)
+
+[2026-05-06 11:00:30,305: ERROR/MainProcess] consumer: Cannot connect to redis://localhost:6379/0: Error 61 connecting to localhost:6379. Connection refused..
+Trying again in 4.00 seconds... (2/100)
+
+[2026-05-06 11:00:34,330: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-05-06 11:00:34,337: INFO/MainProcess] mingle: searching for neighbors
+[2026-05-06 11:00:35,343: INFO/MainProcess] mingle: all alone
+[2026-05-06 11:00:36,747: WARNING/MainProcess] Substantial drift from celery@6e1b286d6d0f may mean clocks are out of sync.  Current drift is 25200 seconds.  [orig: 2026-05-06 11:00:36.747771 recv: 2026-05-06 04:00:36.744408]
