@@ -4,11 +4,11 @@ An asynchronous API for processing OCR tasks with multiple users, built with Fas
 
 ## Features
 
-- **Async Task Processing**: Upload files and get a task ID for background processing
-- **Multi-user Support**: Each task is associated with a user ID
-- **Status Tracking**: Check task status and retrieve results
-- **Scalable Architecture**: Uses Celery workers with Redis broker
-- **Mock LLM Server**: Included for testing and development
+- [x] **Async Task Processing**: Upload files and get a task ID for background processing
+- [ ] **Multi-user Support**: Each task is associated with a user ID
+- [x] **Status Tracking**: Check task status and retrieve results
+- [x] **Scalable Architecture**: Uses Celery workers with Redis broker
+- [x] **Mock LLM Server**: Included for testing and development
 
 ## Architecture
 
